@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract FruitToken is ERC20 {
+    /**
+     * @dev Constructor that gives msg.sender all of existing tokens.
+     * Change "BananaToken" and "BANANA" to your preferred fruit.
+     */
+    constructor(uint256 initialSupply) ERC20("BananaToken", "BANANA") {
+        // Minting tokens with 18 decimals (standard)
+        // 1,000,000 tokens = 1000000 * 10^18
+        _mint(msg.sender, initialSupply * 10**decimals());
+    }
+}
